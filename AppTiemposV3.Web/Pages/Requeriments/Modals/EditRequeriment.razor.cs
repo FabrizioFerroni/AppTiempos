@@ -301,43 +301,44 @@ public partial class EditRequeriment : ComponentBase
         isErrorNReq = false;
         StateHasChanged();
 
+        await EjecutarActualizacionAsync(dto);
+        
+    }
+
+    private async Task EjecutarActualizacionAsync(UpdateRequerimentDto dto)
+    {
         try
         {
-            await EjecutarActualizacionAsync(dto);
-        }
-        catch (Exception ex)
+            GeneralResponse? response = await RequerimentsService!.UpdateRequeriment(dto.Id, dto);
+
+            if (response?.Flag == true)
+            {
+                await JS!.InvokeVoidAsync("modalHelpers.clickElement", closeModalRef);
+
+                SavedEventArgs args = new()
+                {
+                    Message = response.Message,
+                    Success = response.Flag
+                };
+
+                await Limpiar();
+                await OnSaved.InvokeAsync(args);
+            }
+            else
+            {
+                isErrorNReq = true;
+                messageErrorNReq = (MarkupString)(response?.Message?.Replace("\n", "<br />") ?? "Error desconocido");
+            }
+        } catch(Exception ex)
         {
             isErrorNReq = true;
             messageErrorNReq = new MarkupString(ex.Message);
+            Console.Error.WriteLine($"Error actualizando el requerimiento: {ex}");
         }
         finally
         {
             IsLoading = false;
             StateHasChanged();
-        }
-    }
-
-    private async Task EjecutarActualizacionAsync(UpdateRequerimentDto dto)
-    {
-        GeneralResponse? response = await RequerimentsService!.UpdateRequeriment(dto.Id, dto);
-
-        if (response?.Flag == true)
-        {
-            await JS!.InvokeVoidAsync("modalHelpers.clickElement", closeModalRef);
-
-            SavedEventArgs args = new()
-            {
-                Message = response.Message,
-                Success = response.Flag
-            };
-
-            await Limpiar();
-            await OnSaved.InvokeAsync(args);
-        }
-        else
-        {
-            isErrorNReq = true;
-            messageErrorNReq = (MarkupString)(response?.Message?.Replace("\n", "<br />") ?? "Error desconocido");
         }
     }
 
