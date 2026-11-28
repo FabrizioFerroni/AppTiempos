@@ -21,6 +21,7 @@ public partial class Index : ComponentBase, IDisposable
     #region  Variables
     #region InyeccionDependencias
     [Inject] LayoutState State { get; set; } = null!;
+    [Inject] ActivityStateService ActivityState { get; set; } = null!;
     [Inject] private IJSRuntime? JS { get; set; }
     [Inject] private NotificationService Toltip { get; set; } = default!;
     [Inject] private ColorService ColorService { get; set; } = null!;
@@ -324,7 +325,8 @@ public partial class Index : ComponentBase, IDisposable
             if (response.Flag)
             {
                 Toltip.Success("Éxito!", response.Message);
-                await GetAllActivities(true);
+                ActivityState.NotifyActivityUpdated();
+                EnableButtonChanged();
             }
             else
             {
@@ -339,6 +341,8 @@ public partial class Index : ComponentBase, IDisposable
         finally
         {
             IsUpdatingTime = false;
+            
+            await GetAllActivities(true);
             StateHasChanged();
         }
     }
