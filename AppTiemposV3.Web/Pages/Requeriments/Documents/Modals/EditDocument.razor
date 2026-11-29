@@ -90,13 +90,14 @@
                         Adj./Editado por
                     </Label>
                     <Input Type="text"
-                    @bind-Value="@createDto.AttachmentBy"
-                    Id="AttachmentBy"
-                    Name="AttachmentBy"
-                    Placeholder="Ej: ROJOSOFT\user"
-                    Autocomplete="off"
-                    Required
-                    Class="font-medium bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400" />
+                        @bind-Value="@createDto.AttachmentBy"
+                        @onblur="FormatAttachmentBy"
+                        Id="AttachmentBy"
+                        Name="AttachmentBy"
+                        Placeholder="Ej: ROJOSOFT\user"
+                        Autocomplete="off"
+                        Required
+                        Class="font-medium bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400" />
                     <ValidationMessage For="() => createDto.AttachmentBy" class="text-xs text-red-600" />
                 </div>
 

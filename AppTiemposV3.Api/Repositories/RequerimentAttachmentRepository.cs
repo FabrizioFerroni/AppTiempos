@@ -141,6 +141,7 @@ namespace AppTiemposV3.Api.Repositories
         {
             List<RequerimentAttachmentEntity>? attachmentsDb = await _dbCxt.RequerimentAttachments
                                 .Where(r => r.UserId == _userId && !r.IsDeleted)
+                                .OrderByDescending(rd => rd.CreatedAt)
                                 .ToListAsync();
 
             // 2. Procesamos en memoria para convertir las rutas a Base64
@@ -170,6 +171,7 @@ namespace AppTiemposV3.Api.Repositories
         {
             List<RequerimentAttachmentEntity>? attachmentsDb = await _dbCxt.RequerimentAttachments
                                 .Where(r => r.UserId == _userId && !r.IsDeleted && r.RequerimentId == requerimentId)
+                                .OrderByDescending(rd => rd.CreatedAt)
                                 .ToListAsync();
 
             // 2. Procesamos en memoria para convertir las rutas a Base64
@@ -199,6 +201,7 @@ namespace AppTiemposV3.Api.Repositories
         {
             RequerimentAttachmentEntity? attachmentsDb = await _dbCxt.RequerimentAttachments
                                  .Where(r => r.UserId == _userId && !r.IsDeleted && r.Id == id)
+                                 .OrderByDescending(rd => rd.CreatedAt)
                                  .FirstOrDefaultAsync();
 
             

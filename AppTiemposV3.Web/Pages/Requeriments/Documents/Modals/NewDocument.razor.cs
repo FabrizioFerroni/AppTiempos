@@ -1,16 +1,13 @@
 ﻿using AppTiemposV3.SharedClases.Contracts;
 using AppTiemposV3.SharedClases.DTOs;
-using AppTiemposV3.SharedClases.DTOs.Invitations;
-using AppTiemposV3.SharedClases.DTOs.Requeriments;
 using AppTiemposV3.SharedClases.DTOs.RequerimentsAttachments;
 using AppTiemposV3.SharedClases.Enums;
 using AppTiemposV3.Web.Components.UI;
 using AppTiemposV3.Web.Services;
+using static AppTiemposV3.SharedClases.DTOs.ServiceResponse;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
-using static AppTiemposV3.SharedClases.DTOs.ServiceResponse;
-using static AppTiemposV3.Web.Utils.Helpers;
 using static NanoidDotNet.Nanoid;
 using static NanoidDotNet.Nanoid.Alphabets;
 
@@ -140,7 +137,6 @@ namespace AppTiemposV3.Web.Pages.Requeriments.Documents.Modals
             try
             {
                 using MemoryStream memoryStream = new MemoryStream();
-                // Usamos 'file' directamente
                 await file.OpenReadStream(maxAllowedSize).CopyToAsync(memoryStream);
 
                 bytesFile = memoryStream.ToArray();
@@ -158,23 +154,34 @@ namespace AppTiemposV3.Web.Pages.Requeriments.Documents.Modals
             }
         }
 
+        private void FormatAttachmentBy()
+        {
+            if (!string.IsNullOrWhiteSpace(createDto.AttachmentBy))
+            {
+                createDto.AttachmentBy = ApplyFormat(createDto.AttachmentBy);
+            }
+        }
 
         private string ApplyFormat(string val)
         {
-            if (string.IsNullOrWhiteSpace(val) || val.Contains(@"\"))
+            if (string.IsNullOrWhiteSpace(val))
                 return val;
 
-            string[] partes = val.TrimStart().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            val = val.Trim();
+
+            if (val.Contains(@"\"))
+                return val;
+
+            string[] partes = val.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
             if (partes.Length >= 2)
             {
                 string inicial = partes[0][0].ToString().ToUpper();
                 string apellido = partes[1];
-
                 return $@"ROJOSOFT\{inicial}{apellido}";
             }
 
-            return val;
+            return $@"ROJOSOFT\{partes[0]}";
         }
 
         private void ClearInputs()
