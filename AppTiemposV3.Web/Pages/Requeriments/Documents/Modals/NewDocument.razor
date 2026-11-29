@@ -60,6 +60,7 @@
                 </Label>
                 <Input Type="text"
                        @bind-Value="@createDto.AttachmentBy"
+                       @onblur="FormatAttachmentBy"
                        Id="AttachmentBy"
                        Name="AttachmentBy"
                        Placeholder="Ej: ROJOSOFT\user"
