@@ -79,7 +79,7 @@
                           }
                           else
                           {
-                            <span>@ActivityRes!.TimeElapsed</span>
+                            <span>@ActivityRes!.TimeElapsed (@ActivityRes.TimeElapsedMinutes min)</span>
                           }
                         </p> 
                       </div>
@@ -201,7 +201,7 @@
                         <div>
                             <label class="text-sm font-medium text-gray-600 dark:text-gray-400">Tiempo Real Trabajado (Total)</label>
                             <p class="text-lg font-semibold text-gray-800 dark:text-gray-100">
-                                <span>@FormatTime(ActivityRes!.WorkedTime)</span>
+                                <span>@FormatTime(ActivityRes!.WorkedTime) (@ActivityRes.WorkedTimeMinutes min)</span>
                             </p>
 
                             @if (TieneDetalleEtapas(ActivityRes!)){
@@ -232,7 +232,7 @@
                                                             <span class="ml-1 rounded-full bg-blue-500/15 px-1.5 py-0.5 text-[10px] text-blue-500">actual</span>
                                                         }
                                                     </p>
-                                                    <p class="mt-0.5 text-sm font-semibold text-gray-800 dark:text-gray-100">@FormatTimeNew(tiempo)</p>
+                                                    <p class="mt-0.5 text-sm font-semibold text-gray-800 dark:text-gray-100">@FormatTimeNew(tiempo) (@((int)Math.Floor(tiempo.TotalMinutes)) min)</p>
                                                 </div>
                                             }
                                         </div>
@@ -428,7 +428,7 @@
 
                                                 <div class="text-right">
                                                     <p class="font-semibold text-gray-800 dark:text-gray-100">
-                                                        @($"{(activity.TimeElapsed is not null ? $"{activity.TimeElapsed}hs" : "00:00hs")}")
+                                                        @($"{(activity.TimeElapsed is not null ? $"{activity.TimeElapsed}hs ({activity.TimeElapsedMinutes} min)" : "00:00hs (0 min)")}")
                                                     </p>
                                                     <div class="@GetClassesStatus(activity.StatusMessage) mt-1">
                                                         @GetStatusName(activity.StatusMessage)

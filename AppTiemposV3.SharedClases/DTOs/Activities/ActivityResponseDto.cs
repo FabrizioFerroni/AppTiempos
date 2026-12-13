@@ -51,6 +51,14 @@ public class ActivityResponseDto
     public string? TimeElapsed => EndTime is not null
         ? (TimeOnly.Parse(EndTime) - TimeOnly.Parse(StartTime)).ToString("hh\\:mm")
         : null;
+
+    // Minutos de este registro (hora fin - hora inicio)
+    public int? TimeElapsedMinutes => EndTime is not null
+        ? (int)Math.Floor((TimeOnly.Parse(EndTime) - TimeOnly.Parse(StartTime)).TotalMinutes)
+        : null;
+
+    // Minutos totales trabajados en el requerimiento (todas las etapas)
+    public int WorkedTimeMinutes => (int)Math.Floor(WorkedTime.TotalMinutes);
     
     public RequerimentDtoA Requeriment { get; set; } = new RequerimentDtoA();
     
