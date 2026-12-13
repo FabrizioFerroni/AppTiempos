@@ -175,7 +175,7 @@
                                                 <div>
                                                     <p class="text-sm text-gray-500 dark:text-gray-400">Total</p>
                                                     <span class="@($"inline-flex items-center px-2 py-1 rounded-full text-xs font-medium {GetStatusColor(activity.StatusMessage)}")"> 
-                                                     @($"{(activity.EndTime is not null ? $"{activity.TimeElapsed}" : "#:##")}")
+                                                     @($"{(activity.EndTime is not null ? $"{activity.TimeElapsed} ({activity.TimeElapsedMinutes} min)" : "#:##")}")
                                                  </span>
                                                 </div>
                                             </div>
